@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كاميل بار · منيو الأكل</title>
+<meta name="description" content="منيو كاميل بار شرم الشيخ: سناكس وبيتزا وأطباق رئيسية وحلويات من كاميل دايف كلوب.">
+<meta name="theme-color" content="#161210">
+<meta property="og:title" content="كاميل بار · منيو الأكل">
+<meta property="og:description" content="بار وسطح في قلب خليج نعمة">
+<meta property="og:type" content="restaurant.menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
+  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
+  --maxw:1000px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
+.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
+.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
+.topbar.on .brand{color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
+.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
+.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
+.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- sections ---------- */
+.sec{background:var(--paper);scroll-margin-top:108px}
+.sec.alt{background:var(--band)}
+.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
+.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
+.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
+.item:last-child{border-bottom:0}
+.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
+.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
+.ibody{flex:1;min-width:0}
+.irow{display:flex;align-items:baseline;gap:8px}
+.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
+.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
+.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.price.from{font-size:13.5px;color:var(--brand)}
+.price.from i{color:var(--brand);opacity:.7}
+.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+.vars b{font-weight:600;color:var(--ink)}
+.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.items.dense .item{padding:11px 0}
+.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
+.items.dense .irow h3{font-size:15px}
+
+/* ---------- photo band ---------- */
+.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
+.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
+@media(min-width:760px){
+  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
+  .band img{aspect-ratio:21/9}
+}
+
+/* ---------- footer ---------- */
+.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
+.foot-in{max-width:var(--maxw);margin:0 auto}
+.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
+.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
+.branches{display:grid;gap:10px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
+.branch:hover{background:rgba(255,255,255,.09)}
+.b-name{display:block;font-weight:600;font-size:15px}
+.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
+.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
+  background:var(--brand);padding:9px 14px;border-radius:11px}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+
+/* ---------- order bar ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08)}
+.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
+.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
+.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+
+/* ---------- search ---------- */
+.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
+  transform:translateY(-105%);transition:transform .22s ease}
+.searchwrap.open{transform:translateY(0)}
+.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
+.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
+.empty.on{display:block}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .searchwrap{transition:none}
+}
+
+/* ---------- wide ---------- */
+@media(min-width:760px){
+  .sec-in{padding:44px 28px 10px}
+  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
+  .irow h3{font-size:17.5px}
+  .idesc{font-size:13.5px}
+  .strip{gap:12px;padding:0 28px}
+  .hero-in{padding:0 28px 44px}
+  .hero .tag{font-size:17px}
+}
+@media(min-width:1100px){
+  .hero{min-height:600px}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span>كاميل بار</span></a>
+    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">سناكس</a><a class="chip" href="#s2">بيتزا</a><a class="chip" href="#s3">إضافات البيتزا</a><a class="chip" href="#s4">أطباق رئيسية</a><a class="chip" href="#s5">حلويات</a></nav>
+</div>
+
+<div class="searchwrap" id="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+  <button id="qclose">إلغاء</button>
+</div>
+
+<header class="hero" id="top">
+  
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <span class="kicker">منيو الأكل</span>
+    <h1>كاميل بار</h1>
+    <p class="tag">بار وسطح في قلب خليج نعمة</p>
+    <div class="hero-meta"><span>55 صنفًا في 5 أقسام</span><span>مركز خليج نعمة</span><span>بيتزا على فرن الحطب</span></div>
+    <div class="hero-cta"><a class="btn primary" href="https://wa.me/201029290142" target="_blank" rel="noopener">اطلب من خليج نعمة</a></div>
+  </div>
+</header>
+
+<main id="menu">
+<section class="sec" id="s1" data-sec="سناكس"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>سناكس</h2></div><span class="cnt">10 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="BASKET OF CORN TORTILLA CHIPS Crisp corn tortilla with spicy Mexican salsa and sour cream."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BASKET OF CORN TORTILLA CHIPS</h3><span class="lead"></span><span class="price">345<i>ج.م</i></span></div><p class=idesc>Crisp corn tortilla with spicy Mexican salsa and sour cream.</p></div></li><li class="item compact" data-k="BEEF CARPACCIO Thinly sliced raw filet mignon with rocket salad, shaved Parmesan, extra virgin olive oil and balsamic vinegar. Served with toasted brown garlic bread."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BEEF CARPACCIO</h3><span class="lead"></span><span class="price">775<i>ج.م</i></span></div><p class=idesc>Thinly sliced raw filet mignon with rocket salad, shaved Parmesan, extra virgin olive oil and balsamic vinegar. Served with toasted brown garlic bread.</p></div></li><li class="item compact" data-k="BASKET OF SPICY ONION RINGS Delicious homemade spicy onion rings served with smoky barbecue sauce."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BASKET OF SPICY ONION RINGS</h3><span class="lead"></span><span class="price">460<i>ج.م</i></span></div><p class=idesc>Delicious homemade spicy onion rings served with smoky barbecue sauce.</p></div></li><li class="item compact" data-k="HOMEMADE MOZZARELLA STICKS Deep fried breaded Mozzarella sticks served with picy dip of fresh tomatoes, chilli and oregano."><div class="thumb empty" aria-hidden="true"><span>H</span></div><div class="ibody"><div class="irow"><h3>HOMEMADE MOZZARELLA STICKS</h3><span class="lead"></span><span class="price">540<i>ج.م</i></span></div><p class=idesc>Deep fried breaded Mozzarella sticks served with picy dip of fresh tomatoes, chilli and oregano.</p></div></li><li class="item compact" data-k="BUFFALO CHICKEN WINGS Spicy Buffalo style chicken wings, served with celery sticks and Ranch dressing."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BUFFALO CHICKEN WINGS</h3><span class="lead"></span><span class="price">525<i>ج.م</i></span></div><p class=idesc>Spicy Buffalo style chicken wings, served with celery sticks and Ranch dressing.</p></div></li><li class="item compact" data-k="BASKET OF SPICY POTATO CHIPS Spicy potato chips with any two sauces of your choice: sweet chili, sour cream, barbecue, garlic mayo, creamy mustard."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BASKET OF SPICY POTATO CHIPS</h3><span class="lead"></span><span class="price">480<i>ج.م</i></span></div><p class=idesc>Spicy potato chips with any two sauces of your choice: sweet chili, sour cream, barbecue, garlic mayo, creamy mustard.</p></div></li><li class="item compact" data-k="BEEF NACHOS Corn tortilla chips with spicy beef, beans and jalapenos, topped with cheese and tomatoes and served with Mexican salsa and sour cream."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BEEF NACHOS</h3><span class="lead"></span><span class="price">600<i>ج.م</i></span></div><p class=idesc>Corn tortilla chips with spicy beef, beans and jalapenos, topped with cheese and tomatoes and served with Mexican salsa and sour cream.</p></div></li><li class="item compact" data-k="CHICKEN CAESAR SALAD Crisp lettuce topped with grilled chicken breast, mixed with Caesar dressing, croutons and topped with Parmesan cheese."><div class="thumb empty" aria-hidden="true"><span>C</span></div><div class="ibody"><div class="irow"><h3>CHICKEN CAESAR SALAD</h3><span class="lead"></span><span class="price">695<i>ج.م</i></span></div><p class=idesc>Crisp lettuce topped with grilled chicken breast, mixed with Caesar dressing, croutons and topped with Parmesan cheese.</p></div></li><li class="item compact" data-k="CHICKEN TENDERS Breaded chicken strips served with hot sauce and a creamy mustard dip."><div class="thumb empty" aria-hidden="true"><span>C</span></div><div class="ibody"><div class="irow"><h3>CHICKEN TENDERS</h3><span class="lead"></span><span class="price">499<i>ج.م</i></span></div><p class=idesc>Breaded chicken strips served with hot sauce and a creamy mustard dip.</p></div></li><li class="item compact" data-k="BRUSCHETTA AL POMODORO Crispy bread topped with marinated tomato, with basil and olive oil."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BRUSCHETTA AL POMODORO</h3><span class="lead"></span><span class="price">325<i>ج.م</i></span></div><p class=idesc>Crispy bread topped with marinated tomato, with basil and olive oil.</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="بيتزا"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>بيتزا</h2></div><span class="cnt">13 أصناف</span></div><ul class="items"><li class="item" data-k="BRESAOLA Tomato sauce, Mozzarella cheese, beef Bresaola, rocket salad, Parmesan cheese, fresh basil and olive oil."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BRESAOLA</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, beef Bresaola, rocket salad, Parmesan cheese, fresh basil and olive oil.</p></div></li><li class="item" data-k="PIZZA BUFALA Pizza with Mozzarella bufala and cherry tomatoes."><div class="thumb empty" aria-hidden="true"><span>P</span></div><div class="ibody"><div class="irow"><h3>PIZZA BUFALA</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Pizza with Mozzarella bufala and cherry tomatoes.</p></div></li><li class="item" data-k="VEGETARIANA Tomato sauce, Mozzarella cheese, mushrooms, green peppers, black olives, onions and olive oil."><div class="thumb empty" aria-hidden="true"><span>V</span></div><div class="ibody"><div class="irow"><h3>VEGETARIANA</h3><span class="lead"></span><span class="price">730<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, mushrooms, green peppers, black olives, onions and olive oil.</p></div></li><li class="item" data-k="TUNARELLA Tomato sauce, Mozzarella cheese, tuna, fresh onions and oregano."><div class="thumb empty" aria-hidden="true"><span>T</span></div><div class="ibody"><div class="irow"><h3>TUNARELLA</h3><span class="lead"></span><span class="price">730<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, tuna, fresh onions and oregano.</p></div></li><li class="item" data-k="DIAVOLA Tomato sauce, Mozzarella cheese, beef salami, olives, chilies and olive oil."><div class="thumb empty" aria-hidden="true"><span>D</span></div><div class="ibody"><div class="irow"><h3>DIAVOLA</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, beef salami, olives, chilies and olive oil.</p></div></li><li class="item" data-k="QUATTRO FORMAGGI Tomato sauce, Mozzarella cheese, goat cheese, Parmesan cheese, blue cheese and olive oil."><div class="thumb empty" aria-hidden="true"><span>Q</span></div><div class="ibody"><div class="irow"><h3>QUATTRO FORMAGGI</h3><span class="lead"></span><span class="price">825<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, goat cheese, Parmesan cheese, blue cheese and olive oil.</p></div></li><li class="item" data-k="MARINARA Tomato sauce, garlic and extra virgin olive oil."><div class="thumb empty" aria-hidden="true"><span>M</span></div><div class="ibody"><div class="irow"><h3>MARINARA</h3><span class="lead"></span><span class="price">495<i>ج.م</i></span></div><p class=idesc>Tomato sauce, garlic and extra virgin olive oil.</p></div></li><li class="item" data-k="MARGHERITA Tomato sauce, Mozzarella cheese, fresh basil and olive oil."><div class="thumb empty" aria-hidden="true"><span>M</span></div><div class="ibody"><div class="irow"><h3>MARGHERITA</h3><span class="lead"></span><span class="price">655<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, fresh basil and olive oil.</p></div></li><li class="item" data-k="NAPOLI Tomato sauce, Mozzarella cheese, capers, anchovies and olive oil."><div class="thumb empty" aria-hidden="true"><span>N</span></div><div class="ibody"><div class="irow"><h3>NAPOLI</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, capers, anchovies and olive oil.</p></div></li><li class="item" data-k="HOUSE SPECIAL Fresh tomato, Mozzarella cheese, rocket salad, olives, basil, Parmesan cheese shavings and olive oil."><div class="thumb empty" aria-hidden="true"><span>H</span></div><div class="ibody"><div class="irow"><h3>HOUSE SPECIAL</h3><span class="lead"></span><span class="price">730<i>ج.م</i></span></div><p class=idesc>Fresh tomato, Mozzarella cheese, rocket salad, olives, basil, Parmesan cheese shavings and olive oil.</p></div></li><li class="item" data-k="QUATTRO STAGIONI Tomato sauce, Mozzarella cheese, mushrooms, smoked turkey, beef salami and olive oil."><div class="thumb empty" aria-hidden="true"><span>Q</span></div><div class="ibody"><div class="irow"><h3>QUATTRO STAGIONI</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, mushrooms, smoked turkey, beef salami and olive oil.</p></div></li><li class="item" data-k="SEAFOOD Tomato sauce, Mozzarella cheese, shrimps, calamari, capers and olive oil."><div class="thumb empty" aria-hidden="true"><span>S</span></div><div class="ibody"><div class="irow"><h3>SEAFOOD</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese, shrimps, calamari, capers and olive oil.</p></div></li><li class="item" data-k="SPICY CHICKEN Tomato sauce, Mozzarella cheese and Cheddar cheese, spicy organic chicken strips, jalapeno peppers, oregano, fresh chilies and olive oil."><div class="thumb empty" aria-hidden="true"><span>S</span></div><div class="ibody"><div class="irow"><h3>SPICY CHICKEN</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Tomato sauce, Mozzarella cheese and Cheddar cheese, spicy organic chicken strips, jalapeno peppers, oregano, fresh chilies and olive oil.</p></div></li></ul></div></section><section class="sec" id="s3" data-sec="إضافات البيتزا"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>إضافات البيتزا</h2></div><span class="cnt">14 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="Jalapeno, Fresh chilies "><div class="thumb empty" aria-hidden="true"><span>J</span></div><div class="ibody"><div class="irow"><h3>Jalapeno, Fresh chilies</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Buffalo Mozzarella, Beef Bresaola "><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>Buffalo Mozzarella, Beef Bresaola</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Parmesan "><div class="thumb empty" aria-hidden="true"><span>P</span></div><div class="ibody"><div class="irow"><h3>Parmesan</h3><span class="lead"></span><span class="price">195<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Tuna, Calamari "><div class="thumb empty" aria-hidden="true"><span>T</span></div><div class="ibody"><div class="irow"><h3>Tuna, Calamari</h3><span class="lead"></span><span class="price">165<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Spicy salami, Turkey Ham "><div class="thumb empty" aria-hidden="true"><span>S</span></div><div class="ibody"><div class="irow"><h3>Spicy salami, Turkey Ham</h3><span class="lead"></span><span class="price">195<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Goat Cheese "><div class="thumb empty" aria-hidden="true"><span>G</span></div><div class="ibody"><div class="irow"><h3>Goat Cheese</h3><span class="lead"></span><span class="price">115<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Anchovies "><div class="thumb empty" aria-hidden="true"><span>A</span></div><div class="ibody"><div class="irow"><h3>Anchovies</h3><span class="lead"></span><span class="price">165<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Olives "><div class="thumb empty" aria-hidden="true"><span>O</span></div><div class="ibody"><div class="irow"><h3>Olives</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Mushrooms, Mozzarella "><div class="thumb empty" aria-hidden="true"><span>M</span></div><div class="ibody"><div class="irow"><h3>Mushrooms, Mozzarella</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Chicken "><div class="thumb empty" aria-hidden="true"><span>C</span></div><div class="ibody"><div class="irow"><h3>Chicken</h3><span class="lead"></span><span class="price">145<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Prawns "><div class="thumb empty" aria-hidden="true"><span>P</span></div><div class="ibody"><div class="irow"><h3>Prawns</h3><span class="lead"></span><span class="price">295<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Bell Pepper "><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>Bell Pepper</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item compact" data-k="French Fries "><div class="thumb empty" aria-hidden="true"><span>F</span></div><div class="ibody"><div class="irow"><h3>French Fries</h3><span class="lead"></span><span class="price">165<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Rocket Salad "><div class="thumb empty" aria-hidden="true"><span>R</span></div><div class="ibody"><div class="irow"><h3>Rocket Salad</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="أطباق رئيسية"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>أطباق رئيسية</h2></div><span class="cnt">13 أصناف</span></div><ul class="items"><li class="item" data-k="CHILI CON CARNE Our version of this popular spicy minced beef dish, cooked with red kidney beans and tomatoes served with white rice or French fries."><div class="thumb empty" aria-hidden="true"><span>C</span></div><div class="ibody"><div class="irow"><h3>CHILI CON CARNE</h3><span class="lead"></span><span class="price">600<i>ج.م</i></span></div><p class=idesc>Our version of this popular spicy minced beef dish, cooked with red kidney beans and tomatoes served with white rice or French fries.</p></div></li><li class="item" data-k="CAMEL BURGER No, not made of camels, but our famous huge beef patty with the usual trimmings, served with French fries.⏎⏎Add egg or mushroom to your burger 110; Emmental cheese 140."><div class="thumb empty" aria-hidden="true"><span>C</span></div><div class="ibody"><div class="irow"><h3>CAMEL BURGER</h3><span class="lead"></span><span class="price">845<i>ج.م</i></span></div><p class=idesc>No, not made of camels, but our famous huge beef patty with the usual trimmings, served with French fries.⏎⏎Add egg or mushroom to your burger 110; Emmental cheese 140.</p></div></li><li class="item" data-k="GRILLED CHICKEN BREAST Boneless chicken breast and vegetables, grilled with rosemary garlic sauce, finished with balsamic olive oil, and served with roast potatoes."><div class="thumb empty" aria-hidden="true"><span>G</span></div><div class="ibody"><div class="irow"><h3>GRILLED CHICKEN BREAST</h3><span class="lead"></span><span class="price">895<i>ج.م</i></span></div><p class=idesc>Boneless chicken breast and vegetables, grilled with rosemary garlic sauce, finished with balsamic olive oil, and served with roast potatoes.</p></div></li><li class="item" data-k="PENNE ALL&#x27;ARRABBIATA Penne in a spicy tomato and basil sauce."><div class="thumb empty" aria-hidden="true"><span>P</span></div><div class="ibody"><div class="irow"><h3>PENNE ALL&#x27;ARRABBIATA</h3><span class="lead"></span><span class="price">795<i>ج.م</i></span></div><p class=idesc>Penne in a spicy tomato and basil sauce.</p></div></li><li class="item" data-k="PENNE VEGETARIANE A medley of mushrooms, peppers, zucchini, eggplant, broccoli and sun dried tomatoes meet a rich, herb infused tomato sauce with a hint of Parmesan cheese."><div class="thumb empty" aria-hidden="true"><span>P</span></div><div class="ibody"><div class="irow"><h3>PENNE VEGETARIANE</h3><span class="lead"></span><span class="price">845<i>ج.م</i></span></div><p class=idesc>A medley of mushrooms, peppers, zucchini, eggplant, broccoli and sun dried tomatoes meet a rich, herb infused tomato sauce with a hint of Parmesan cheese.</p></div></li><li class="item" data-k="HOMEMADE TAGLIATELLE MARINARA "><div class="thumb empty" aria-hidden="true"><span>H</span></div><div class="ibody"><div class="irow"><h3>HOMEMADE TAGLIATELLE MARINARA</h3><span class="lead"></span><span class="price">945<i>ج.م</i></span></div></div></li><li class="item" data-k="BASKET OF FRIED CALAMARI &amp; SHRIMPS Crispy calamari and full prawns gently dusted in our seasoned flour then lightly fried, served in a rustic basket."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BASKET OF FRIED CALAMARI &amp; SHRIMPS</h3><span class="lead"></span><span class="price">1480<i>ج.م</i></span></div><p class=idesc>Crispy calamari and full prawns gently dusted in our seasoned flour then lightly fried, served in a rustic basket.</p></div></li><li class="item" data-k="HOMEMADE LASAGNA ALLA BOLOGNESE Homemade lasagna sheets layered with meat sauce, bechamel and Mozzarella cheese."><div class="thumb empty" aria-hidden="true"><span>H</span></div><div class="ibody"><div class="irow"><h3>HOMEMADE LASAGNA ALLA BOLOGNESE</h3><span class="lead"></span><span class="price">845<i>ج.م</i></span></div><p class=idesc>Homemade lasagna sheets layered with meat sauce, bechamel and Mozzarella cheese.</p></div></li><li class="item" data-k="FISH &amp; CHIPS Battered fish fillet served with French fries and Tartare sauce."><div class="thumb empty" aria-hidden="true"><span>F</span></div><div class="ibody"><div class="irow"><h3>FISH &amp; CHIPS</h3><span class="lead"></span><span class="price">1110<i>ج.م</i></span></div><p class=idesc>Battered fish fillet served with French fries and Tartare sauce.</p></div></li><li class="item" data-k="BEEF TAGLIATA Beef fillet grilled to perfection, thinly sliced, and served on a bed of cherry tomato and fresh rocket salad. Topped with shavings of parmesan cheese and drizzled with a balsamic vinegar dressing."><div class="thumb empty" aria-hidden="true"><span>B</span></div><div class="ibody"><div class="irow"><h3>BEEF TAGLIATA</h3><span class="lead"></span><span class="price">1385<i>ج.م</i></span></div><p class=idesc>Beef fillet grilled to perfection, thinly sliced, and served on a bed of cherry tomato and fresh rocket salad. Topped with shavings of parmesan cheese and drizzled with a balsamic vinegar dressing.</p></div></li><li class="item" data-k="PENNE BOLOGNESE Perfect for meat lovers, this traditional low heat simmered sauce is made of braised ground beef sauteed with extra virgin olive oil in a mixture of celery, carrots, onions and homemade tomato sauce. Served with Parmesan cheese."><div class="thumb empty" aria-hidden="true"><span>P</span></div><div class="ibody"><div class="irow"><h3>PENNE BOLOGNESE</h3><span class="lead"></span><span class="price">845<i>ج.م</i></span></div><p class=idesc>Perfect for meat lovers, this traditional low heat simmered sauce is made of braised ground beef sauteed with extra virgin olive oil in a mixture of celery, carrots, onions and homemade tomato sauce. Served with Parmesan cheese.</p></div></li><li class="item" data-k="HOMEMADE SPAGHETTI SHRIMPS &amp; CALAMARI A hallmark of traditional Italian fish cuisine, this simple seafood pasta carries with it an air of refinement. Our Seafood Spaghetti combines prawns with juicy calamari tossed in extra virgin olive oil, garlic, chilies, fresh tomatoes and parsley."><div class="thumb empty" aria-hidden="true"><span>H</span></div><div class="ibody"><div class="irow"><h3>HOMEMADE SPAGHETTI SHRIMPS &amp; CALAMARI</h3><span class="lead"></span><span class="price">1045<i>ج.م</i></span></div><p class=idesc>A hallmark of traditional Italian fish cuisine, this simple seafood pasta carries with it an air of refinement. Our Seafood Spaghetti combines prawns with juicy calamari tossed in extra virgin olive oil, garlic, chilies, fresh tomatoes and parsley.</p></div></li><li class="item" data-k="GRILLED MIXED SEAFOOD Shrimps, white fish fillet and grilled calamari finished with lemon butter, accompanied by grilled vegetables and Freekeh (cracked green wheat) with peas infused in a seafood bisque."><div class="thumb empty" aria-hidden="true"><span>G</span></div><div class="ibody"><div class="irow"><h3>GRILLED MIXED SEAFOOD</h3><span class="lead"></span><span class="price">1480<i>ج.م</i></span></div><p class=idesc>Shrimps, white fish fillet and grilled calamari finished with lemon butter, accompanied by grilled vegetables and Freekeh (cracked green wheat) with peas infused in a seafood bisque.</p></div></li></ul></div></section><section class="sec" id="s5" data-sec="حلويات"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>حلويات</h2></div><span class="cnt">5 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="CHOCOLATE CAKE WITH VANILLA ICE CREAM Chocolate cake covered with a rich, moist, chocolate ganache and topped with chocolate sauce. Served with a scoop of homemade vanilla ice cream and topped with chocolate sauce."><div class="thumb empty" aria-hidden="true"><span>C</span></div><div class="ibody"><div class="irow"><h3>CHOCOLATE CAKE WITH VANILLA ICE CREAM</h3><span class="lead"></span><span class="price">495<i>ج.م</i></span></div><p class=idesc>Chocolate cake covered with a rich, moist, chocolate ganache and topped with chocolate sauce. Served with a scoop of homemade vanilla ice cream and topped with chocolate sauce.</p></div></li><li class="item compact" data-k="ORANGE CREME BRULEE "><div class="thumb empty" aria-hidden="true"><span>O</span></div><div class="ibody"><div class="irow"><h3>ORANGE CREME BRULEE</h3><span class="lead"></span><span class="price">485<i>ج.م</i></span></div></div></li><li class="item compact" data-k="TIRAMISU A classic Italian dessert made with delicate mascarpone cream, coffee · soaked sponge fingers and a dusting of cocoa."><div class="thumb empty" aria-hidden="true"><span>T</span></div><div class="ibody"><div class="irow"><h3>TIRAMISU</h3><span class="lead"></span><span class="price">515<i>ج.م</i></span></div><p class=idesc>A classic Italian dessert made with delicate mascarpone cream, coffee · soaked sponge fingers and a dusting of cocoa.</p></div></li><li class="item compact" data-k="2 scoops Two scoops of our fresh, homemade gelato. Smooth, creamy, and made daily with the finest ingredients. Choose your favourite flavours for a cool and satisfying treat."><div class="thumb empty" aria-hidden="true"><span>2</span></div><div class="ibody"><div class="irow"><h3>2 scoops</h3><span class="lead"></span><span class="price">230<i>ج.م</i></span></div><p class=idesc>Two scoops of our fresh, homemade gelato. Smooth, creamy, and made daily with the finest ingredients. Choose your favourite flavours for a cool and satisfying treat.</p></div></li><li class="item compact" data-k="SEASONAL FRUITS A vibrant medley of the freshest seasonal fruits, hand · selected for peak ripeness and flavour. Light, refreshing, and naturally sweet—perfect for a healthy start or a revitalising finish."><div class="thumb empty" aria-hidden="true"><span>S</span></div><div class="ibody"><div class="irow"><h3>SEASONAL FRUITS</h3><span class="lead"></span><span class="price">445<i>ج.م</i></span></div><p class=idesc>A vibrant medley of the freshest seasonal fruits, hand · selected for peak ripeness and flavour. Light, refreshing, and naturally sweet—perfect for a healthy start or a revitalising finish.</p></div></li></ul></div></section>
+<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer class="foot" id="order">
+  <div class="foot-in">
+    <h2>اطلب من فرعك</h2>
+    <p class="sub">الطلب والاستفسار على واتساب المطعم مباشرة.</p>
+    <div class="branches"><a class="branch" href="https://wa.me/201029290142" target="_blank" rel="noopener"><span class="b-name">فرع خليج نعمة</span><span class="b-addr">مركز خليج نعمة، شرم الشيخ</span><span class="b-cta">اطلب على واتساب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
+    <p class="note">أسماء الأصناف والأسعار منقولة كما هي من منيو كاميل بار الرسمي على cameldive.com. الأسعار بالجنيه المصري وتشمل الخدمة والضرائب.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <span class="lbl">اطلب على واتساب</span>
+  <a href="https://wa.me/201029290142" target="_blank" rel="noopener">خليج نعمة</a>
+</div>
+
+<script>
+document.body.classList.add('js');
+const topbar=document.getElementById('topbar');
+const hero=document.querySelector('.hero');
+const chips=[...document.querySelectorAll('.chip')];
+const secs=[...document.querySelectorAll('.sec')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  const past=window.scrollY>hero.offsetHeight-90;
+  topbar.classList.toggle('on',past);
+}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+// scroll spy
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const id=e.target.id;
+      chips.forEach(c=>{
+        const on=c.getAttribute('href')==='#'+id;
+        c.classList.toggle('active',on);
+        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
+          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+// search
+const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
+document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
+document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
+function filter(t){
+  t=t.trim();
+  let hits=0;
+  secs.forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.item').forEach(it=>{
+      const hit=!t||it.dataset.k.includes(t);
+      it.style.display=hit?'':'none';
+      if(hit)n++;
+    });
+    s.style.display=n?'':'none';
+    hits+=n;
+  });
+  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
+  empty.classList.toggle('on',t&&hits===0);
+}
+q.addEventListener('input',e=>filter(e.target.value));
+</script>
+</body>
+</html>
